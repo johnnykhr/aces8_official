@@ -1,3 +1,4 @@
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
 const one=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const menu=one('.menu'),drawer=one('#drawer'),lang=one('.lang')
 const narrow=matchMedia('(max-width:1024px)')
@@ -36,7 +37,7 @@ for(const section of all('.providers')){
   let pos=rail.scrollLeft+dir*rail.clientWidth
   if(dir>0&&rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-1)pos=0
   if(dir<0&&rail.scrollLeft<1)pos=rail.scrollWidth
-  rail.scrollTo({left:pos,behavior:'smooth'})
+  rail.scrollTo({left:pos,behavior:reducedMotion.matches?'instant':'smooth'})
  })
  expand.onclick=()=>{
   const full=rail.classList.toggle('full')
@@ -55,6 +56,7 @@ if(hero){
  const slides=all('.slide'),dots=all('[data-index]')
  let current=0,start=0
  function show(i){
+   hero.style.setProperty('--offset',i<current?'-22px':'22px')
    current=(i+slides.length)%slides.length
    slides.forEach((s,j)=>{s.hidden=current!==j;dots[j].setAttribute('aria-pressed',current===j)})
  }
@@ -84,3 +86,20 @@ function scrollState(){
 }
 addEventListener('scroll',scrollState,{passive:true})
 scrollState()
+
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+ document.documentElement.classList.add('motion-ready')
+}))
+// Animate once on entry. Content stays visible without JavaScript or observer support.
+if(!reducedMotion.matches && 'IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue
+   observer.unobserve(entry.target)
+   if(!reducedMotion.matches)entry.target.classList.add('arrived')
+  }
+ })
+ for(const block of all('main > section:not(.hero),main > article,main > .pair')){
+  if(block.getBoundingClientRect().top>=innerHeight)observer.observe(block)
+ }
+}
