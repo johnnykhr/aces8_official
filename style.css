@@ -146,3 +146,6 @@ article section{max-width:none}.banks{grid-template-columns:repeat(auto-fit,minm
 .wheel strong{width:114px}.spin b{font-size:18px}
 #drawer nav a.current{border-radius:10px}
 @media(min-width:761px){.rail:has(figure:only-child){grid-auto-columns:200px}}
+
+/* Keep the top navigation full width independently of the page container. */
+header .bar{width:100%;max-width:none;padding-inline:clamp(10px,1.8vw,24px)}
