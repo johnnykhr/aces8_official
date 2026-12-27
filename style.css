@@ -51,8 +51,8 @@ dd{margin:0;color:#cacace}dt{font-weight:bold}
 #vip ol{display:grid;grid-template-columns:repeat(3,1fr);padding:0;list-style:none;counter-reset:tiers;gap:10px;font-size:14px}
 #vip>div{container-type:inline-size}
 #vip li{display:flex;align-items:center;gap:7px;white-space:nowrap}
-#vip li :is(img,svg){width:28px;height:30px;object-fit:contain;border-radius:0;flex:none}
-#vip li img{filter:drop-shadow(0 0 2px #ffe5ad99)}
+#vip li img{width:28px;height:30px;object-fit:contain;border-radius:0;flex:none}
+#vip li:last-child img{filter:drop-shadow(0 0 2px #ffe5ad99)}
 #vip li:before{counter-increment:tiers;content:'0'counter(tiers);color:var(--orange);font-weight:bold}
 .reverse{grid-template-columns:1fr 32%;background:radial-gradient(circle at 81% 60%,#75340a,transparent 25%),var(--panel)}.reverse img{order:2;object-fit:contain;max-height:240px}
 .panel details,.feature details{border-bottom:1px solid var(--line)}summary{list-style:none}summary::-webkit-details-marker{display:none}summary:not(.lang summary){display:flex;align-items:center;justify-content:space-between;padding:18px 0;font-weight:600;gap:15px}
@@ -181,5 +181,5 @@ header .bar{width:100%;max-width:none;padding-inline:clamp(10px,1.8vw,24px)}
 @media(prefers-reduced-motion:reduce){*::before,*::after{transition:none!important}}
 
 @container (width < 440px){#vip ol{grid-template-columns:repeat(2,1fr)}}
-@container (width < 297px){#vip li{font-size:12px;column-gap:4px}#vip li :is(img,svg){width:22px}}
+@container (width < 297px){#vip li{font-size:12px;column-gap:4px}#vip li img{width:22px}}
 @container (width < 246px){#vip ol{grid-template-columns:1fr}}
